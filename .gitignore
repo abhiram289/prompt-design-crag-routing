@@ -1,0 +1,28 @@
+# Private API Keys (NEVER COMMIT)
+gemini_api_key.txt
+*.key
+.env
+
+# Python Bytecode and Cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Environments
+env/
+venv/
+ENV/
+.venv/
+
+# Tooling and IDE
+.claude/
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS metadata
+Thumbs.db
+Desktop.ini
+.DS_Store

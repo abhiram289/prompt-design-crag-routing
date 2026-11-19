@@ -1,0 +1,527 @@
+{
+ "generated_at": "2026-11-19T10:18:34",
+ "model": "gemini-3.5-flash-lite",
+ "mock": false,
+ "n_runs": 552,
+ "excluded": 3,
+ "rows": [
+  {
+   "condition": "clean",
+   "method": "B0",
+   "n": 80,
+   "em": 0.3625,
+   "f1": 0.4828670634920635,
+   "routing_acc": null,
+   "invalid_rate": null,
+   "gold_recall": 0.7875,
+   "latency_median": 1.4929999999999999,
+   "latency_iqr": [
+    1.2477500000000001,
+    2.2119999999999997
+   ],
+   "in_tokens": 700.4,
+   "out_tokens": 2.5,
+   "tokens": 702.9,
+   "calls": 1.0,
+   "routes": {
+    "no grader": 80
+   }
+  },
+  {
+   "condition": "clean",
+   "method": "P0",
+   "n": 80,
+   "em": 0.3375,
+   "f1": 0.46231150793650794,
+   "routing_acc": 0.8,
+   "invalid_rate": 0.0,
+   "gold_recall": 0.7875,
+   "latency_median": 3.0755,
+   "latency_iqr": [
+    2.7017499999999997,
+    5.5285
+   ],
+   "in_tokens": 1412.1,
+   "out_tokens": 4.425,
+   "tokens": 1416.525,
+   "calls": 2.1,
+   "routes": {
+    "accept": 62,
+    "fallback": 14,
+    "rewrite → accept": 2,
+    "rewrite → fallback": 1,
+    "rewrite → rewrite": 1
+   }
+  },
+  {
+   "condition": "clean",
+   "method": "P1",
+   "n": 80,
+   "em": 0.425,
+   "f1": 0.5661246392496393,
+   "routing_acc": 0.8,
+   "invalid_rate": 0.0,
+   "gold_recall": 0.85,
+   "latency_median": 5.21,
+   "latency_iqr": [
+    3.2155,
+    8.00625
+   ],
+   "in_tokens": 1831.875,
+   "out_tokens": 146.225,
+   "tokens": 1978.1,
+   "calls": 2.625,
+   "routes": {
+    "accept": 54,
+    "rewrite → rewrite": 14,
+    "rewrite → accept": 10,
+    "rewrite → fallback": 1,
+    "fallback": 1
+   }
+  },
+  {
+   "condition": "clean",
+   "method": "P2",
+   "n": 80,
+   "em": 0.4125,
+   "f1": 0.5556132756132757,
+   "routing_acc": 0.8,
+   "invalid_rate": 0.0,
+   "gold_recall": 0.84375,
+   "latency_median": 3.748,
+   "latency_iqr": [
+    2.8417499999999998,
+    6.69875
+   ],
+   "in_tokens": 1802.6625,
+   "out_tokens": 87.025,
+   "tokens": 1889.6875,
+   "calls": 2.65,
+   "routes": {
+    "accept": 54,
+    "rewrite → rewrite": 16,
+    "rewrite → accept": 10
+   }
+  },
+  {
+   "condition": "degraded",
+   "method": "B0",
+   "n": 58,
+   "em": 0.017241379310344827,
+   "f1": 0.017241379310344827,
+   "routing_acc": null,
+   "invalid_rate": null,
+   "gold_recall": 0.0,
+   "latency_median": 1.5565,
+   "latency_iqr": [
+    1.31525,
+    2.70725
+   ],
+   "in_tokens": 750.0862068965517,
+   "out_tokens": 1.0172413793103448,
+   "tokens": 751.1034482758621,
+   "calls": 1.0,
+   "routes": {
+    "no grader": 58
+   }
+  },
+  {
+   "condition": "degraded",
+   "method": "P0",
+   "n": 58,
+   "em": 0.3448275862068966,
+   "f1": 0.4381499726327313,
+   "routing_acc": 0.9655172413793104,
+   "invalid_rate": 0.0,
+   "gold_recall": 0.7586206896551724,
+   "latency_median": 3.6205,
+   "latency_iqr": [
+    2.82775,
+    5.744
+   ],
+   "in_tokens": 1434.6379310344828,
+   "out_tokens": 4.758620689655173,
+   "tokens": 1439.396551724138,
+   "calls": 2.0689655172413794,
+   "routes": {
+    "fallback": 54,
+    "accept": 2,
+    "rewrite → fallback": 2
+   }
+  },
+  {
+   "condition": "degraded",
+   "method": "P1",
+   "n": 58,
+   "em": 0.3448275862068966,
+   "f1": 0.43814997263273125,
+   "routing_acc": 0.9827586206896551,
+   "invalid_rate": 0.0,
+   "gold_recall": 0.7672413793103449,
+   "latency_median": 6.011,
+   "latency_iqr": [
+    3.231,
+    9.02875
+   ],
+   "in_tokens": 1991.0862068965516,
+   "out_tokens": 136.1206896551724,
+   "tokens": 2127.206896551724,
+   "calls": 2.8275862068965516,
+   "routes": {
+    "fallback": 33,
+    "rewrite → rewrite": 19,
+    "rewrite → fallback": 5,
+    "accept": 1
+   }
+  },
+  {
+   "condition": "degraded",
+   "method": "P2",
+   "n": 58,
+   "em": 0.3448275862068966,
+   "f1": 0.42665571975916805,
+   "routing_acc": 0.9482758620689655,
+   "invalid_rate": 0.0,
+   "gold_recall": 0.7413793103448276,
+   "latency_median": 4.7155000000000005,
+   "latency_iqr": [
+    3.1455,
+    8.20075
+   ],
+   "in_tokens": 1786.9137931034484,
+   "out_tokens": 58.258620689655174,
+   "tokens": 1845.1724137931035,
+   "calls": 2.4827586206896552,
+   "routes": {
+    "fallback": 43,
+    "rewrite → rewrite": 9,
+    "rewrite → fallback": 3,
+    "rewrite → accept": 2,
+    "accept": 1
+   }
+  }
+ ],
+ "comparisons": [
+  {
+   "condition": "clean",
+   "a": "P1",
+   "b": "P0",
+   "metric": "f1",
+   "n": 80,
+   "diff": 0.10381313131313133,
+   "ci_low": 0.03638699494949495,
+   "ci_high": 0.17929482323232318,
+   "p": 0.0018
+  },
+  {
+   "condition": "clean",
+   "a": "P1",
+   "b": "P0",
+   "metric": "routing",
+   "n": 80,
+   "diff": 0.0,
+   "ci_low": -0.0875,
+   "ci_high": 0.0875,
+   "p": 1.0
+  },
+  {
+   "condition": "clean",
+   "a": "P1",
+   "b": "P0",
+   "metric": "tokens",
+   "n": 80,
+   "diff": 561.575,
+   "ci_low": 460.2703125,
+   "ci_high": 670.9059374999999,
+   "p": 0.0
+  },
+  {
+   "condition": "clean",
+   "a": "P2",
+   "b": "P0",
+   "metric": "f1",
+   "n": 80,
+   "diff": 0.09330176767676766,
+   "ci_low": 0.035309343434343436,
+   "ci_high": 0.1599242424242424,
+   "p": 0.0
+  },
+  {
+   "condition": "clean",
+   "a": "P2",
+   "b": "P0",
+   "metric": "routing",
+   "n": 80,
+   "diff": 0.0,
+   "ci_low": -0.0875,
+   "ci_high": 0.0875,
+   "p": 1.0
+  },
+  {
+   "condition": "clean",
+   "a": "P2",
+   "b": "P0",
+   "metric": "tokens",
+   "n": 80,
+   "diff": 473.1625,
+   "ci_low": 378.9121875,
+   "ci_high": 571.400625,
+   "p": 0.0
+  },
+  {
+   "condition": "clean",
+   "a": "P0",
+   "b": "B0",
+   "metric": "f1",
+   "n": 80,
+   "diff": -0.02055555555555556,
+   "ci_low": -0.05277777777777778,
+   "ci_high": 0.0011111111111111113,
+   "p": 0.0798
+  },
+  {
+   "condition": "clean",
+   "a": "P0",
+   "b": "B0",
+   "metric": "tokens",
+   "n": 80,
+   "diff": 713.625,
+   "ci_low": 664.6737499999999,
+   "ci_high": 765.15,
+   "p": 0.0
+  },
+  {
+   "condition": "clean",
+   "a": "P1",
+   "b": "B0",
+   "metric": "f1",
+   "n": 80,
+   "diff": 0.08325757575757575,
+   "ci_low": 0.019166666666666665,
+   "ci_high": 0.15416666666666665,
+   "p": 0.0106
+  },
+  {
+   "condition": "clean",
+   "a": "P1",
+   "b": "B0",
+   "metric": "tokens",
+   "n": 80,
+   "diff": 1275.2,
+   "ci_low": 1161.920625,
+   "ci_high": 1394.8421875,
+   "p": 0.0
+  },
+  {
+   "condition": "clean",
+   "a": "P2",
+   "b": "B0",
+   "metric": "f1",
+   "n": 80,
+   "diff": 0.07274621212121213,
+   "ci_low": 0.017139204545454548,
+   "ci_high": 0.13691335227272725,
+   "p": 0.0058
+  },
+  {
+   "condition": "clean",
+   "a": "P2",
+   "b": "B0",
+   "metric": "tokens",
+   "n": 80,
+   "diff": 1186.7875,
+   "ci_low": 1089.5825,
+   "ci_high": 1288.3506249999998,
+   "p": 0.0
+  },
+  {
+   "condition": "degraded",
+   "a": "P1",
+   "b": "P0",
+   "metric": "f1",
+   "n": 58,
+   "diff": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0,
+   "p": 1.0
+  },
+  {
+   "condition": "degraded",
+   "a": "P1",
+   "b": "P0",
+   "metric": "routing",
+   "n": 58,
+   "diff": 0.017241379310344827,
+   "ci_low": 0.0,
+   "ci_high": 0.05172413793103448,
+   "p": 0.7454
+  },
+  {
+   "condition": "degraded",
+   "a": "P1",
+   "b": "P0",
+   "metric": "tokens",
+   "n": 58,
+   "diff": 687.8103448275862,
+   "ci_low": 546.0685344827587,
+   "ci_high": 836.1737068965517,
+   "p": 0.0
+  },
+  {
+   "condition": "degraded",
+   "a": "P2",
+   "b": "P0",
+   "metric": "f1",
+   "n": 58,
+   "diff": -0.011494252873563218,
+   "ci_low": -0.05172413793103448,
+   "ci_high": 0.017241379310344827,
+   "p": 0.7712
+  },
+  {
+   "condition": "degraded",
+   "a": "P2",
+   "b": "P0",
+   "metric": "routing",
+   "n": 58,
+   "diff": -0.017241379310344827,
+   "ci_low": -0.05172413793103448,
+   "ci_high": 0.0,
+   "p": 0.71
+  },
+  {
+   "condition": "degraded",
+   "a": "P2",
+   "b": "P0",
+   "metric": "tokens",
+   "n": 58,
+   "diff": 405.7758620689655,
+   "ci_low": 301.3228448275862,
+   "ci_high": 519.0418103448275,
+   "p": 0.0
+  },
+  {
+   "condition": "degraded",
+   "a": "P0",
+   "b": "B0",
+   "metric": "f1",
+   "n": 58,
+   "diff": 0.4209085933223864,
+   "ci_low": 0.3003790366721401,
+   "ci_high": 0.5424220032840722,
+   "p": 0.0
+  },
+  {
+   "condition": "degraded",
+   "a": "P0",
+   "b": "B0",
+   "metric": "tokens",
+   "n": 58,
+   "diff": 688.2931034482758,
+   "ci_low": 633.1375,
+   "ci_high": 753.0193965517241,
+   "p": 0.0
+  },
+  {
+   "condition": "degraded",
+   "a": "P1",
+   "b": "B0",
+   "metric": "f1",
+   "n": 58,
+   "diff": 0.4209085933223864,
+   "ci_low": 0.3003790366721401,
+   "ci_high": 0.5424220032840722,
+   "p": 0.0
+  },
+  {
+   "condition": "degraded",
+   "a": "P1",
+   "b": "B0",
+   "metric": "tokens",
+   "n": 58,
+   "diff": 1376.103448275862,
+   "ci_low": 1215.6375,
+   "ci_high": 1544.9530172413793,
+   "p": 0.0
+  },
+  {
+   "condition": "degraded",
+   "a": "P2",
+   "b": "B0",
+   "metric": "f1",
+   "n": 58,
+   "diff": 0.40941434044882324,
+   "ci_low": 0.28872468527640943,
+   "ci_high": 0.5316365626710454,
+   "p": 0.0
+  },
+  {
+   "condition": "degraded",
+   "a": "P2",
+   "b": "B0",
+   "metric": "tokens",
+   "n": 58,
+   "diff": 1094.0689655172414,
+   "ci_low": 974.8943965517241,
+   "ci_high": 1221.1461206896552,
+   "p": 0.0
+  }
+ ],
+ "failures": [
+  {
+   "kind": "Routing error",
+   "qid": "5a72f74a55429901807daf59",
+   "method": "P1",
+   "condition": "clean",
+   "question": "Which American comedian born on March 21, 1962, appeared in the movie \"Sleepless in Seattle?\"",
+   "gold_answer": "Rosie O'Donnell",
+   "answer": "unknown",
+   "route": "fallback",
+   "final_source": "web"
+  },
+  {
+   "kind": "Wrong answer despite gold evidence",
+   "qid": "5abe3dc65542993f32c2a0c4",
+   "method": "P1",
+   "condition": "clean",
+   "question": "SWX Right Now airs on the station that broadcasts on what channel in Billings, Montana?",
+   "gold_answer": "8",
+   "answer": "channel 11",
+   "route": "accept",
+   "final_source": "local"
+  },
+  {
+   "kind": "Routing error",
+   "qid": "5ab90d8955429916710eb0f1",
+   "method": "P2",
+   "condition": "clean",
+   "question": "Jalen Jones plays basketball for an NBA team that plays their home games in what arena?",
+   "gold_answer": "Smoothie King Center",
+   "answer": "unknown",
+   "route": "rewrite → rewrite",
+   "final_source": "web"
+  },
+  {
+   "kind": "Wrong answer despite gold evidence",
+   "qid": "5ae7cb9b5542994a481bbde2",
+   "method": "P2",
+   "condition": "clean",
+   "question": "Who was the great grandfather of Franklin Seaver Pratt's wife?",
+   "gold_answer": "Kalokuokamaile",
+   "answer": "unknown",
+   "route": "accept",
+   "final_source": "local"
+  },
+  {
+   "kind": "Routing error",
+   "qid": "5a8fae205542997ba9cb32ec",
+   "method": "P2",
+   "condition": "clean",
+   "question": " What type of television show did Dylan Everett star in, in 2015?",
+   "gold_answer": "American-Canadian mystery-drama",
+   "answer": "Open Heart",
+   "route": "rewrite → rewrite",
+   "final_source": "web"
+  }
+ ]
+}

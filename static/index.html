@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRAG Prompt Study</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Corrective RAG · Grader-Prompt Study</h1>
+    <p class="muted">Standard RAG (B0) vs. Basic (P0), Rubric (P1) and Structured (P2) grader prompts on HotpotQA</p>
+  </div>
+  <div id="chips" class="chips"></div>
+</header>
+<div id="banner" class="banner" hidden></div>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" data-tab="playground" aria-selected="true">Playground</button>
+  <button role="tab" data-tab="experiment" aria-selected="false">Experiment</button>
+  <button role="tab" data-tab="results" aria-selected="false">Results</button>
+  <button role="tab" data-tab="prompts" aria-selected="false">Prompts</button>
+</nav>
+
+<main>
+  <!-- Playground: run one question through the pipeline and inspect every step -->
+  <section id="tab-playground" class="tab">
+    <div class="panel">
+      <label for="qsel">Question</label>
+      <select id="qsel"></select>
+      <textarea id="qcustom" rows="2" placeholder="Type any question (custom questions are not scored)" hidden></textarea>
+      <div id="qmeta" class="qmeta"></div>
+      <div class="controls">
+        <div>
+          <span class="label">Condition</span>
+          <div class="seg" id="condSeg">
+            <button data-v="clean" class="on">Clean</button>
+            <button data-v="degraded">Degraded</button>
+          </div>
+        </div>
+        <div>
+          <span class="label">Method</span>
+          <div class="seg" id="methodSeg">
+            <button data-v="B0">B0 Standard</button>
+            <button data-v="P0">P0 Basic</button>
+            <button data-v="P1">P1 Rubric</button>
+            <button data-v="P2" class="on">P2 Structured</button>
+          </div>
+        </div>
+        <div class="actions">
+          <button id="runOne" class="primary">Run</button>
+          <button id="runAll">Compare all 4 methods</button>
+        </div>
+      </div>
+      <p class="hint muted">Clean: the gold passages are in the local corpus. Degraded: they are removed, so the right move is to fall back to the simulated web pool.</p>
+    </div>
+    <div id="pgOut"></div>
+  </section>
+
+  <!-- Experiment: launch the 4 x 2 x N grid in the background -->
+  <section id="tab-experiment" class="tab" hidden>
+    <div class="panel">
+      <div class="controls">
+        <div>
+          <label for="expN">Questions</label>
+          <input id="expN" type="number" min="1" max="80" value="80">
+        </div>
+        <div>
+          <span class="label">Methods</span>
+          <div class="checks" id="expMethods"></div>
+        </div>
+        <div>
+          <span class="label">Conditions</span>
+          <div class="checks" id="expConds"></div>
+        </div>
+      </div>
+      <p class="muted" id="expCount"></p>
+      <div class="actions">
+        <button id="expStart" class="primary">Start experiment</button>
+        <button id="expStop">Stop</button>
+        <button id="expEval">Re-evaluate saved runs</button>
+      </div>
+      <p class="hint muted">Runs already saved are skipped, so you can stop and resume at any time. Tip: do a 10-question pilot first.</p>
+    </div>
+    <div class="panel">
+      <div class="progress"><div id="expBar"></div></div>
+      <p id="expMsg">Idle</p>
+      <p id="expCur" class="muted small"></p>
+    </div>
+  </section>
+
+  <!-- Results: tables, chart, paired tests, failure cases, run browser -->
+  <section id="tab-results" class="tab" hidden>
+    <div id="resOut"></div>
+    <div class="panel">
+      <h2>All runs</h2>
+      <div class="controls">
+        <select id="rbCond"><option value="">All conditions</option></select>
+        <select id="rbMethod"><option value="">All methods</option></select>
+        <select id="rbFilter">
+          <option value="">All runs</option>
+          <option value="wrongroute">Routing errors</option>
+          <option value="invalid">Invalid grader output</option>
+          <option value="f1zero">F1 = 0</option>
+        </select>
+      </div>
+      <div class="scroll"><table id="rbTable"></table></div>
+    </div>
+  </section>
+
+  <!-- Prompts: the exact templates (the grader prompt is the only variable) -->
+  <section id="tab-prompts" class="tab" hidden>
+    <div id="promptOut"></div>
+  </section>
+</main>
+
+<dialog id="dlg">
+  <div class="dlg-head"><strong>Run trace</strong><button id="dlgClose" aria-label="Close">✕</button></div>
+  <div id="dlgBody"></div>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
