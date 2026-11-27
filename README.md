@@ -5,7 +5,7 @@
 [![Benchmark](https://img.shields.io/badge/Benchmark-HotpotQA-orange.svg)](https://hotpotqa.github.io/)
 [![Model](https://img.shields.io/badge/LLM-Gemini_Flash--Lite-purple.svg)](https://ai.google.dev/)
 
-> **Research Question:** Does grader-prompt design (basic, rubric, structured JSON) change routing accuracy and answer quality in Corrective RAG when retrieval is clean versus degraded, and at what token and latency cost?
+> **Research Question:** Does grader-prompt design (basic, rubric, structured JSON) really change routing accuracy and answer quality in Corrective RAG when retrieval is clean versus degraded, and at what token and latency cost?
 
 
 ## Overview
