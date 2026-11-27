@@ -7,7 +7,6 @@
 
 > **Research Question:** Does grader-prompt design (basic, rubric, structured JSON) change routing accuracy and answer quality in Corrective RAG when retrieval is clean versus degraded, and at what token and latency cost?
 
----
 
 ## Overview
 
@@ -18,7 +17,6 @@ In Retrieval-Augmented Generation (RAG), retrieval errors lead directly to model
 
 This study isolates the **grader prompt template** as the sole experimental variable across 80 multi-hop questions from the **HotpotQA** benchmark, holding the retriever (FAISS + `all-MiniLM-L6-v2`), model (`gemini-3.5-flash-lite`, $T=0.0$), rewrite prompt, and answer generation prompt strictly constant.
 
----
 
 ## Evaluated Methods
 
@@ -33,7 +31,6 @@ This study isolates the **grader prompt template** as the sole experimental vari
 * **Clean Condition ($n = 77$):** Gold passages exist in local index. Optimal route: `ACCEPT`.
 * **Degraded Condition ($n = 58$):** Gold passages withheld from local retrieval. Optimal route: `FALLBACK` to web pool.
 
----
 
 ## Key Findings
 
@@ -52,7 +49,6 @@ This study isolates the **grader prompt template** as the sole experimental vari
 3. **Standard RAG Collapses Under Degradation:** When gold passages are absent, baseline $B_0$ drops to $1.7\%$ F1, whereas corrective routing recovers performance to $42.7\%–43.8\%$.
 4. **The Pareto Frontier ($P_2$):** Structured JSON ($P_2$) captures $98.1\%$ of $P_1$'s accuracy while **slashing completion tokens by 40.5%** and **reducing median latency by 31.2%**, making it the optimal design for production.
 
----
 
 ## Interactive Web Application
 
@@ -62,7 +58,6 @@ A built-in FastAPI + HTML5 dashboard (`server.py`) provides an interactive inter
 * **Results & Visualizations:** Interactive condition tables, bootstrap significance tests, and quality-vs-cost charts.
 * **Prompts:** Side-by-side inspection of exact prompts used for grading, rewriting, and synthesis.
 
----
 
 ## Repository Structure
 
@@ -87,27 +82,11 @@ A built-in FastAPI + HTML5 dashboard (`server.py`) provides an interactive inter
 └── README.md
 ```
 
----
 
-## Authors & Acknowledgments
+## Team
 
 * **M Naga Sai Abhiram** (PES1UG24AM151)
 * **Mohammed Sinan M T** (PES1UG24AM165)
 * **M Rishyendra** (PES1UG24AM154)
-* **Faculty Mentor:** Prof. Chetana Srinivas
+* **Faculty:** Prof. Chetana Srinivas
 
-*Department of Computer Science and Engineering (Artificial Intelligence and Machine Learning)*  
-*PES University, Bengaluru, Karnataka, India*
-
----
-
-## Citation
-
-```bibtex
-@article{abhiram2026cragprompt,
-  title={Prompt Design for Corrective RAG Routing: A Controlled Empirical Comparison},
-  author={Abhiram, M Naga Sai and Sinan, Mohammed M T and Rishyendra, M and Srinivas, Chetana},
-  journal={Department of Computer Science and Engineering, PES University},
-  year={2026}
-}
-```
